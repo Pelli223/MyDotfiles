@@ -10,7 +10,7 @@ window {
 }
 
 button {
-    border-radius: 0;
+    border-radius: 16px;
     border-color: @color6;
 	text-decoration-color: @foreground;
     color: @foreground;
@@ -20,6 +20,7 @@ button {
 	background-repeat: no-repeat;
 	background-position: center;
 	background-size: 25%;
+  margin: 5px; 
 }
 
 button:focus, button:active, button:hover {

@@ -35,17 +35,26 @@
     },
     "on-click": "pwvucontrol"
   },
-  "network": {
-    "format-wifi": "   {essid} ({signalStrength}%)",
-    "format-ethernet": "{ipaddr}/{cidr} 󰛳",
-    "tooltip-format-ethernet": "{ifname} via {gwaddr} 󰩠",
-    "tooltip-format-wifi": "   {essid} ({signalStrength}%)",
-    "format-linked": "{ifname} (No IP) ",
-    "format-disconnected": "󰖪",
-    "format-disabled": "󰖪",
-    "on-click": "bash ~/scripts/wifi/rofi-wifi-menu.sh",
-    "max-length": 25
-  },
+"network": {
+  "format-wifi": "{icon} {essid} ({signalStrength}%)",
+  "format-ethernet": "{ipaddr}/{cidr} 󰛳",
+  "tooltip-format-ethernet": "{ifname} via {gwaddr} 󰩠",
+  "tooltip-format-wifi": "󰤨  {essid} ({signalStrength}%)",
+  "format-linked": "{ifname} (No IP) ",
+  "format-disconnected": "󰤫",
+  "format-disabled": "󰤮",
+  "on-click": "bash ~/scripts/wifi/rofi-wifi-menu.sh",
+  "max-length": 25,
+  
+  // Aquí defines los iconos de menor a mayor intensidad (aprox.)
+  "format-icons": [
+    "󰤯", // 0-25% (Señal muy baja)
+    "󰤟", // 26-50% (Señal baja)
+    "󰤢", // 51-75% (Señal media)
+    "󰤥", // 76-90% (Señal buena)
+    "󰤨"  // 91-100% (Señal excelente)
+  ]
+},
   "cpu": {
     "format": "  {usage}%",
     "tooltip": true

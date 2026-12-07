@@ -3,9 +3,11 @@
 {
   nixpkgs.config.allowUnfreePredicate = pkg:
     builtins.elem (lib.getName pkg) [
-    "vscode"
     "libfprint-2-tod1-broadcom"
-    "discord-canary"
+    "discord"
+    "discord-unwrapped"
+    "steam"
+    "steam-unwrapped"
     ];
 
   environment.systemPackages = with pkgs; [
@@ -26,14 +28,12 @@
       playerctl
       keepassxc
       fastfetch
-      zapzap
       telegram-desktop
       logiops
       cliphist
       wl-clipboard
       tree-sitter
       gthumb
-      logiops
       nautilus
       libnotify
       pavucontrol
@@ -44,5 +44,9 @@
       grim
       slurp
       satty
+      jq
+      gpu-screen-recorder-gtk
+      libheif
+      libheif.out
       ];
 }

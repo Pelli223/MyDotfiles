@@ -1,31 +1,12 @@
-{pkgs, ... }:
+{config, pkgs, lib, ... }:
 
 {
 
   services.blueman.enable = true;
   services.power-profiles-daemon.enable = true;
 
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "es";
-    options = "caps:escape";
-  };
-
-  services.greetd = {
+ services.displayManager.ly = {
     enable = true;
-    settings = {
-      default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd ${pkgs.niri}/bin/niri-session --user-menu \
-                   --user-menu \
-                   --remember \
-                   --remember-session \
-                   --remember-user-session \
-                   --asterisks \
-                   --exclude-user nixbld* \
-                   ;";
-        user = "pelli";
-      };
-    };
   };
 
 # Enable CUPS to print documents.
@@ -50,7 +31,20 @@
   services.fprintd = {
     enable = true;
     package = pkgs.fprintd-tod;  # Usa la versión con soporte para drivers de terceros
-      tod.enable = true;
+    tod.enable = true;
     tod.driver = pkgs.libfprint-2-tod1-broadcom;
+  };
+
+  systemd.services.logid = {
+    description = "Logitech Configuration Daemon";
+    wantedBy = [ "multi-user.target" ]; # mejor que graphical-session.target para un servicio de sistema
+      wants = [ "systemd-udev-settle.service" ];
+    after = [ "systemd-udev-settle.service" ];
+    serviceConfig = {
+      Type = "simple";
+      ExecStart = "${pkgs.logiops}/bin/logid -c /home/pelli/MyDotfiles/config/logiops/logid.cfg";
+      User = "root";
+      Restart = "on-failure";
+    };
   };
 }

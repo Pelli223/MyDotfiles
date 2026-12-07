@@ -30,7 +30,7 @@ in
     settings.user.email = "dpelli.lafu@gmail.com";
   };
 
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 
   xdg.configFile = builtins.mapAttrs
     (name: subpath: {
@@ -49,6 +49,10 @@ in
       default-timeout = 5000;
       on-button-left = "invoke-default-action"; 
       border-radius = 10;
+      "app-name=Jisho" = {
+        height = 2000;  # Altura máxima. Mako encoge la ventana si el texto es más corto.
+          width = 500;    # Ancho (opcional, pero ayuda a que las líneas largas se lean bien).
+      };
     };
   };
 
@@ -59,7 +63,9 @@ in
     };
   };
 
-  programs.vscode.enable=true;
+  programs.vscodium = {
+    enable = true;
+  };
 
   home.packages = with pkgs; [
       neovim
@@ -75,7 +81,12 @@ in
       inputs.sidra.packages.${pkgs.stdenv.hostPlatform.system}.default
       geckodriver
       vlc
-      texlive.combined.scheme-full
+      (texliveMedium.withPackages (ps: with ps; [
+                                   fontawesome5
+                                   titlesec
+                                   enumitem
+                                   needspace
+      ]))
       bash-language-server
       clang-tools
       lua-language-server
@@ -91,15 +102,20 @@ in
       hyphenDicts.es_ES
       virtiofsd
       papers
-      discord-canary
+      discord
       darktable
       prismlauncher
+      snapshot
+      papers
+      anki-bin
+      zapfast
       ];
 
   services.ollama.enable = true;
   systemd.user.services.ollama.Install.WantedBy = lib.mkForce [];
 
   home.pointerCursor = {
+    enable=true;
     name = "Bibata-Modern-Ice";
     package = pkgs.bibata-cursors;
     size = 24;

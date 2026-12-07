@@ -11,16 +11,8 @@ prefer-no-csd
 input {
     keyboard {
         xkb {
-            // You can set rules, model, layout, variant and options.
-            // For more information, see xkeyboard-config(7).
-
-            // For example:
-            // layout "us,ru"
-            // options "grp:win_space_toggle,compose:ralt,ctrl:nocaps"
-
-            // If this section is empty, niri will fetch xkb settings
-            // from org.freedesktop.locale1. You can control these using
-            // localectl set-x11-keymap.
+            layout "es"
+            options "caps:escape"
         }
 
         // Enable numlock on startup, omitting this setting disables it.
@@ -290,11 +282,11 @@ layout {
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
 
 spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP" "DISPLAY"
-spawn-at-startup "swaybg" "-i" "/home/pelli/MyDotfiles/Wallpapers/nightHK.JPG"
+spawn-at-startup "swaybg" "-i" "/home/pelli/MyDotfiles/Wallpapers/firewtachNight.png"
 spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
 spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
 spawn-at-startup "sway-audio-idle-inhibit"
-//spawn-at-startup "udiskie" "--tray"
+spawn-at-startup "fcitx5" "-d"
 
 hotkey-overlay {
     // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
@@ -392,6 +384,8 @@ binds {
     Alt+Shift+L { spawn "wlogout"; }
     Mod+V { spawn-sh "cliphist list | rofi -dmenu | cliphist decode | wl-copy"; }
     Mod+W { spawn "kitty" "--class" "nmtui" "-e" "nmtui"; }
+    Mod+N { spawn "/home/pelli/MyDotfiles/scripts/jisho_search.sh"; }
+    Alt+Space {spawn "niri" "msg" "action" "switch-layout" "next"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
